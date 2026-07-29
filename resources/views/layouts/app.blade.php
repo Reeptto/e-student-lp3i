@@ -182,30 +182,32 @@
             <header class="h-20 bg-white border-b border-slate-200 sticky top-0 z-30 px-4 lg:px-8 flex items-center justify-between shadow-sm relative">
 
                 {{-- BAGIAN KIRI: Toggle Menu + Logo --}}
-                <div class="flex items-center gap-4 z-20">
-                    <button @click="isMobileSidebarOpen = true" class="lg:hidden p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors focus:outline-none">
+                <div class="flex items-center gap-2 sm:gap-4 z-20">
+                    <button @click="isMobileSidebarOpen = true" class="lg:hidden p-2 -ml-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors focus:outline-none">
                         <i class="fas fa-bars text-xl"></i>
                     </button>
 
-                    <img src="{{ asset('/img/global.png') }}" alt="Logo" class="h-10 w-auto object-contain hidden lg:block">
+                    {{-- Class 'hidden lg:block' dihapus. Ukuran tinggi (h) disesuaikan: h-7 untuk mobile, h-10 untuk layar besar --}}
+                    <img src="{{ asset('/img/global.png') }}" alt="Logo" class="h-7 lg:h-10 w-auto object-contain">
                 </div>
 
                 {{-- BAGIAN TENGAH: Judul Halaman --}}
-                <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-max text-center pointer-events-none">
-                    <h2 class="hidden sm:block text-lg md:text-xl font-bold text-primary tracking-tight whitespace-nowrap">
-                        @if(request()->routeIs('dashboard')) Dashboard
-                        @elseif(request()->routeIs('krs.*')) Kartu Rencana Studi
-                        @elseif(request()->routeIs('nilai')) Informasi Nilai
-                        @elseif(request()->routeIs('tugas')) Tugas
-                        @elseif(request()->routeIs('profile.mahasiswa')) Profile Mahasiswa
-                        @elseif(request()->routeIs('tugas.show')) Detail Tugas
-                        @elseif(request()->routeIs('material.index')) Materi Pembelajaran
-                        @elseif(request()->routeIs('infopembayaran.index')) Informasi Keuangan
-                        @elseif(request()->routeIs('pengumuman.index')) Informasi Perkuliahan
-                        @else Halaman Akademik
-                        @endif
-                    </h2>
-                </div>
+            <div class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-max text-center pointer-events-none">
+                {{-- Hapus 'hidden sm:block', dan ubah ukuran teks mobile ke 'text-sm' agar muat di tengah --}}
+                <h2 class="text-sm md:text-xl font-bold text-primary tracking-tight whitespace-nowrap">
+                    @if(request()->routeIs('dashboard')) Dashboard
+                    @elseif(request()->routeIs('krs.*')) Kartu Rencana Studi
+                    @elseif(request()->routeIs('nilai')) Informasi Nilai
+                    @elseif(request()->routeIs('tugas')) Tugas
+                    @elseif(request()->routeIs('profile.mahasiswa')) Profile Mahasiswa
+                    @elseif(request()->routeIs('tugas.show')) Detail Tugas
+                    @elseif(request()->routeIs('material.index')) Materi Ajar
+                    @elseif(request()->routeIs('infopembayaran.index')) Informasi Keuangan
+                    @elseif(request()->routeIs('pengumuman.index')) Informasi Perkuliahan
+                    @else Halaman Akademik
+                    @endif
+                </h2>
+            </div>
 
                 {{-- BAGIAN KANAN: Profile --}}
                 <div class="flex items-center gap-3 sm:gap-5 z-20" x-data="{ profileOpen: false }">

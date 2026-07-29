@@ -1,58 +1,92 @@
 <div>
     <div class="space-y-6">
     
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 relative z-10">
-        <div class="flex flex-col md:flex-row gap-3 items-center">
-            
-            <div class="w-full md:w-1/4 relative">
-                <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-slate-400">
-                    <i class="fas fa-chevron-down text-xs"></i>
-                </div>
+        {{-- Kotak Filter dengan z-[60] agar dropdown popup berada di atas elemen lain --}}
+        <div class="bg-white rounded-2xl border border-slate-100 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.08)] p-4 relative z-20">
+            <div class="flex flex-col md:flex-row gap-3 md:gap-4 items-center">
                 
-                <select wire:model.live="semester" 
-                    class="appearance-none w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-lg px-3 py-2.5 focus:ring-[#004269] focus:border-[#004269] cursor-pointer">
-                    <option value=""> Pilih Semester </option>
-                    @foreach($list_semester as $sem)
-                        <option value="{{ $sem }}">Semester {{ $sem }}</option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div class="w-full md:w-2/4 relative">
-                <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-slate-400">
-                    <i class="fas fa-chevron-down text-xs"></i>
-                </div>
-
-                <select wire:model.live="id_mk" 
-                    class="appearance-none w-full bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-lg px-3 py-2.5 focus:ring-[#004269] focus:border-[#004269] cursor-pointer disabled:bg-slate-100 disabled:text-slate-400"
-                    {{ empty($list_semester) ? 'disabled' : '' }}>
-                    
-                    <option value="">
-                        {{ empty($semester) ? ' Pilih Semester Terlebih Dahulu ' : ' Semua Materi Ajar ' }}
-                    </option>
-
-                    @foreach($list_matkul as $mk)
-                        <option value="{{ $mk->id_mk }}">{{ $mk->nama_mk }}</option>
-                    @endforeach
-                </select>
-            </div>
-
-            @if($semester || $id_mk)
-                <div class="w-full md:w-auto">
-                    <button wire:click="$set('semester', '')" 
-                    class="block w-full px-4 py-2.5 rounded-lg bg-red-50 text-red-500 hover:bg-red-100 text-sm font-bold text-center border border-red-100 transition-colors">
-                        Reset
+                {{-- 1. DROPDOWN SEMESTER (Custom Alpine & Livewire) --}}
+                <div x-data="{ open: false }" class="w-full md:w-1/4 relative">
+                    <!-- Tombol Trigger -->
+                    <button @click="open = !open" @click.outside="open = false" type="button" 
+                        class="w-full bg-white border border-slate-200 text-slate-700 font-medium text-sm rounded-xl pl-4 pr-4 py-2.5 focus:outline-none focus:ring-4 focus:ring-[#009da5]/15 focus:border-[#009da5] transition-all cursor-pointer shadow-sm hover:border-slate-300 text-left flex items-center justify-between">
+                        <span>{{ $semester ? 'Semester ' . $semester : 'Pilih Semester' }}</span>
+                        <i class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
                     </button>
+
+                    <!-- Popup List Menu -->
+                    <div x-cloak x-show="open" 
+                         x-transition.opacity.duration.150ms
+                         class="absolute z-50 w-full mt-2 bg-white border border-slate-100 rounded-xl shadow-xl overflow-hidden py-1.5">
+                        
+                        <div wire:click="$set('semester', '')" @click="open = false" 
+                             class="px-4 py-2 text-sm cursor-pointer transition-colors {{ empty($semester) ? 'bg-[#009da5]/10 text-[#009da5] font-bold' : 'text-slate-600 hover:bg-slate-50' }}">
+                            Pilih Semester
+                        </div>
+                        
+                        @foreach($list_semester as $sem)
+                            <div wire:click="$set('semester', '{{ $sem }}')" @click="open = false" 
+                                 class="px-4 py-2 text-sm cursor-pointer transition-colors {{ $semester == $sem ? 'bg-[#009da5]/10 text-[#009da5] font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-[#004269]' }}">
+                                Semester {{ $sem }}
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
-            @endif
 
+                {{-- 2. DROPDOWN MATERI AJAR (Custom Alpine & Livewire) --}}
+                <div x-data="{ open: false }" class="w-full md:w-2/4 relative">
+                    <!-- Tombol Trigger -->
+                    <button @click="if(!{{ empty($list_semester) ? 'true' : 'false' }}) open = !open" @click.outside="open = false" type="button" 
+                        class="w-full bg-white border border-slate-200 text-slate-700 font-medium text-sm rounded-xl pl-4 pr-4 py-2.5 focus:outline-none focus:ring-4 focus:ring-[#009da5]/15 focus:border-[#009da5] transition-all text-left flex items-center justify-between {{ empty($list_semester) ? 'bg-slate-50 text-slate-400 border-slate-100 cursor-not-allowed' : 'shadow-sm cursor-pointer hover:border-slate-300' }}">
+                        
+                        <span class="truncate pr-4">
+                            @if(empty($semester))
+                                Pilih Semester Terlebih Dahulu
+                            @elseif(empty($id_mk))
+                                Semua Materi Ajar
+                            @else
+                                {{ $list_matkul->where('id_mk', $id_mk)->first()->nama_mk ?? 'Semua Materi Ajar' }}
+                            @endif
+                        </span>
+                        <i class="fas fa-chevron-down text-xs text-slate-400 transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
+                    </button>
 
+                    <!-- Popup List Menu -->
+                    <div x-cloak x-show="open" 
+                         x-transition.opacity.duration.150ms
+                         class="absolute z-50 w-full mt-2 bg-white border border-slate-100 rounded-xl shadow-xl overflow-y-auto max-h-60 py-1.5">
+                        
+                        <div wire:click="$set('id_mk', '')" @click="open = false" 
+                             class="px-4 py-2 text-sm cursor-pointer transition-colors {{ empty($id_mk) ? 'bg-[#009da5]/10 text-[#009da5] font-bold' : 'text-slate-600 hover:bg-slate-50' }}">
+                            Semua Materi Ajar
+                        </div>
+
+                        @foreach($list_matkul as $mk)
+                            <div wire:click="$set('id_mk', '{{ $mk->id_mk }}')" @click="open = false" 
+                                 class="px-4 py-2 text-sm cursor-pointer transition-colors {{ $id_mk == $mk->id_mk ? 'bg-[#009da5]/10 text-[#009da5] font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-[#004269]' }}">
+                                {{ $mk->nama_mk }}
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                {{-- 3. TOMBOL RESET --}}
+                @if($semester || $id_mk)
+                    <div class="w-full md:w-auto">
+                        <button wire:click="$set('semester', ''); $set('id_mk', '')" 
+                        class="block w-full px-5 py-2.5 rounded-xl bg-red-50 hover:bg-red-500 text-red-500 hover:text-white text-sm font-bold text-center border border-red-100 hover:border-red-500 transition-all shadow-sm">
+                            Reset
+                        </button>
+                    </div>
+                @endif
+
+            </div>
         </div>
-    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 relative z-0">
+        {{-- LIST MATERI GRID --}}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 relative z-0">
             @forelse ($materi as $item)
-                <div class="card p-5 flex flex-col h-full bg-white group relative overflow-hidden">
+                <div class="card p-5 flex flex-col h-full bg-white group relative overflow-hidden shadow-sm hover:shadow-md transition-shadow rounded-xl border border-slate-100">
                     
                     <div class="absolute top-0 left-0 w-[3px] h-full bg-slate-100 group-hover:bg-[#004269] transition-colors duration-300"></div>
 
@@ -76,29 +110,28 @@
                             <span>{{ $item->tgl_upload ? \Carbon\Carbon::parse($item->tgl_upload)->format('d M Y') : '-' }}</span>
                         </div>
 
-                    @if ($item->file_materi == !null)
+                    @if ($item->file_materi != null)
                         <a href="{{ route('material.download', $item->id_materi) }}"
                         class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#004269] hover:bg-blue-800 px-3 py-1.5 rounded-lg transition-colors shadow-sm shadow-blue-900/10">
                             <span>Unduh</span>
                             <i class="fas fa-download text-[9px]"></i>
                         </a>
-                    @elseif ($item->link_materi == !null)
+                    @elseif ($item->link_materi != null)
                         <a href="{{ $item->link_materi }}" target="_blank"
                         class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#004269] hover:bg-blue-800 px-3 py-1.5 rounded-lg transition-colors shadow-sm shadow-blue-900/10">
                             <span>Lihat Materi</span>
                             <i class="fas fa-eye text-[9px]"></i>
                         </a>
                     @endif
-
                         
                     </div>
                 </div>
             @empty
                 <div class="col-span-full py-16 text-center">
-                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 mb-3 text-slate-300">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-50 mb-3 text-slate-300">
                         <i class="fas fa-folder-open text-2xl"></i>
                     </div>
-                    <p class="text-slate-500 text-sm">Data Kosong</p>
+                    <p class="text-slate-500 text-sm font-medium">Data Kosong</p>
                 </div>
             @endforelse
         </div>
