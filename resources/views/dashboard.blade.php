@@ -25,41 +25,49 @@
         <div class="bg-shape-line"></div>
         <div class="bg-shape-dots"></div>
 
-        <div class="header-inner">
+        <div class="header-inner flex items-center justify-between w-full">
             
             <div class="header-left">
-                <div class="mb-3">
-                    <svg class="w-10 h-10 text-[#004269]" fill="currentColor" viewBox="0 0 24 24">
+                <div class="mb-1 md:mb-3">
+                    {{-- Icon diperbesar sedikit --}}
+                    <svg class="w-8 h-8 md:w-10 md:h-10 text-[#004269]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/>
                     </svg>
                 </div>
-                <h2 class="text-sm font-bold text-slate-400 tracking-[0.2em] uppercase mb-1">
+                {{-- Font diperbesar ke 10px --}}
+                <h2 class="text-[10px] sm:text-xs md:text-sm font-bold text-slate-400 tracking-[0.1em] md:tracking-[0.2em] uppercase mb-0.5 md:mb-1">
                     ACADEMIC DASHBOARD
                 </h2>
-                <h1 class="text-3xl font-black text-[#004269] uppercase tracking-tight">
-                    <div class="text-xl font-bold tracking-tight drop-shadow-sm text-white">
+                <h1 class="text-base sm:text-lg md:text-3xl font-black text-[#004269] uppercase tracking-tight">
+                    {{-- Logo E|Student diperbesar ke text-base --}}
+                    <div class="text-base sm:text-lg md:text-xl font-bold tracking-tight drop-shadow-sm text-white">
                         <span class="text-primary">E |</span> <span class="text-primary">Student</span>
                     </div>
                 </h1>
             </div>
 
-            <div class="header-right">
-                <div class="text-xl md:text-2xl font-black text-white opacity-20 mb-1 uppercase">
+            <div class="header-right text-right">
+                
+                {{-- Sapaan diperbesar ke 10px --}}
+                <div class="text-[10px] sm:text-xs md:text-2xl font-black text-white opacity-20 mb-0.5 md:mb-1 uppercase">
                     {{ $greeting }}
                 </div>
 
-                <h1 class="text-2xl font-bold uppercase leading-tight mb-2">
+                {{-- Nama diperbesar secara signifikan ke text-sm --}}
+                <h1 class="text-sm sm:text-base md:text-2xl font-bold uppercase leading-tight mb-1.5 md:mb-2">
                     HALO, <br>
                     <span class="text-[#8ecae6]">{{ auth()->user()->mahasiswa->nama_mhs ?? 'MAHASISWA' }}</span>
                 </h1>
 
-                <p class="text-xs text-slate-300 font-medium uppercase tracking-wider mb-4">
+                {{-- Teks ini tetap disembunyikan di mobile (hidden) --}}
+                <p class="hidden md:block text-xs text-slate-300 font-medium uppercase tracking-wider mb-4 leading-none">
                     Informasi akademik terkini tersedia di sini
                 </p>
 
-                <div class="border-t-2 border-white/20 pt-3 inline-block w-full text-right">
-                    <span class="text-xs font-bold text-[#8ecae6] mr-2">DATE:</span>
-                    <span class="text-sm font-semibold">{{ now()->translatedFormat('d F Y') }}</span>
+                <div class="border-t border-white/20 pt-1.5 md:pt-3 inline-block w-full text-right">
+                    {{-- Tanggal diperbesar --}}
+                    <span class="text-[10px] md:text-xs font-bold text-[#8ecae6] mr-1 md:mr-2">DATE:</span>
+                    <span class="text-xs md:text-sm font-semibold">{{ now()->translatedFormat('d F Y') }}</span>
                 </div>
             </div>
 
