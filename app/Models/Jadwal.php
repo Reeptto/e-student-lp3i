@@ -19,7 +19,7 @@ class Jadwal extends Model
     ];
         public function matkul()
         {
-            return $this->belongsTo(Matakuliah::class,'id_mk', 'id_mk');
+            return $this->belongsTo(MataKuliah::class,'id_mk', 'id_mk');
         }
 
         public function dosen()
