@@ -30,7 +30,7 @@ class Nilai extends Model
 
     public function materiAjar()
     {
-        return $this->belongsTo(Matakuliah::class, 'id_mk', 'id_mk');
+        return $this->belongsTo(MataKuliah::class, 'id_mk', 'id_mk');
     }
 
     public function mahasiswa()
