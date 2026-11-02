@@ -69,7 +69,7 @@ Semua rute utama kini menggunakan **Full-Page Livewire Components** dengan navig
 ### Langkah Penginstalan
 1. **Clone repository dan masuk ke direktori proyek:**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/Reeptto/e-student-lp3i.git
    cd LP3I_MOBILE_SERVIVE
    ```
 
